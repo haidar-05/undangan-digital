@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Pernikahan</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #dcd6cf;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: "Cormorant Garamond", serif;
+      }
+
+      .frame {
+        width: 100%;
+        max-width: 420px;
+        aspect-ratio: 9/16;
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+      }
+
+      .frame::before {
+        content: "";
+        position: absolute;
+        inset: -5%;
+        background: url("floral.png") no-repeat center;
+        background-size: cover;
+        animation: gerakBunga 7s ease-in-out infinite alternate;
+      }
+
+      @keyframes gerakBunga {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(4px, -4px);
+        }
+      }
+
+      .section {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: translateY(15px);
+        pointer-events: none;
+        transition: 0.5s;
+      }
+
+      .section.active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -45%);
+        width: 100%;
+        text-align: center;
+        padding: 0 30px;
+      }
+
+      .title-small {
+        font-size: 14px;
+        letter-spacing: 4px;
+        color: #9c7b5b;
+      }
+      .nama {
+        font-family: "Great Vibes", cursive;
+        font-size: 52px;
+        color: #8c6b4f;
+      }
+      .and {
+        margin: 10px 0;
+      }
+
+      .divider {
+        margin: 20px auto;
+        width: 80px;
+        height: 2px;
+        background: #8c6b4f;
+        position: relative;
+      }
+
+      .divider::after {
+        content: "♥";
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #fff;
+        padding: 0 6px;
+      }
+
+      .kepada {
+        margin-top: 20px;
+        color: #666;
+      }
+      .nama-tamu {
+        font-weight: bold;
+        color: #8c6b4f;
+      }
+
+      .btn {
+        margin-top: 25px;
+        padding: 14px;
+        width: 80%;
+        background: #a77c52;
+        border-radius: 10px;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      .box {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 85%;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+      }
+
+      .foto-wrapper {
+        width: 240px;
+        height: 280px;
+        margin: 0 auto 25px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #fff;
+        padding: 10px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .foto-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+
+      .mempelai-wrapper {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* ✔ FOTO JADI KOTAK */
+      .foto-mempelai {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 15px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 4px solid #fff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .foto-mempelai img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .nama-mempelai {
+        font-family: "Great Vibes", cursive;
+        font-size: 36px;
+        color: #8c6b4f;
+      }
+
+      .ortu {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.8s forwards;
+      }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .navbar {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 70px;
+        background: rgba(120, 150, 110, 0.35);
+        backdrop-filter: blur(8px);
+        display: flex;
+        overflow-x: auto;
+      }
+
+      .navbar::-webkit-scrollbar {
+        height: 0;
+      }
+
+      .indicator {
+        position: absolute;
+        bottom: 0;
+        height: 3px;
+        width: calc(100% / 11);
+        background: #fff;
+        transition: 0.4s;
+      }
+
+      .nav-item {
+        flex: 0 0 calc(100% / 11);
+        min-width: 70px;
+        text-align: center;
+        cursor: pointer;
+      }
+      .nav-item span {
+        display: block;
+        font-size: 20px;
+      }
+      .nav-item.active {
+        transform: translateY(-4px);
+        color: #fff;
+      }
+
+      /* HALAMAN BARU - STYLING TAMBAHAN */
+      .scroll-box {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 85%;
+        max-height: 75%;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        overflow-y: auto;
+      }
+
+      .scroll-box::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      .scroll-box::-webkit-scrollbar-thumb {
+        background: #a77c52;
+        border-radius: 10px;
+      }
+
+      .event-box {
+        background: rgba(255, 255, 255, 0.5);
+        padding: 20px;
+        border-radius: 15px;
+        margin: 15px 0;
+        border: 2px solid #a77c52;
+      }
+
+      .event-title {
+        font-family: "Great Vibes", cursive;
+        font-size: 32px;
+        color: #8c6b4f;
+        margin-bottom: 10px;
+      }
+
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      .countdown-item {
+        background: #fff;
+        padding: 10px;
+        border-radius: 10px;
+        min-width: 60px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .countdown-value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #a77c52;
+        display: block;
+      }
+
+      .countdown-label {
+        font-size: 11px;
+        color: #666;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .gallery-item {
+        aspect-ratio: 1;
+        background: #f0f0f0;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .gift-card {
+        background: rgba(255, 255, 255, 0.7);
+        padding: 15px;
+        border-radius: 10px;
+        margin: 10px 0;
+        text-align: left;
+      }
+
+      .gift-title {
+        font-weight: bold;
+        color: #8c6b4f;
+        margin-bottom: 8px;
+      }
+
+      .account-number {
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 5px;
+        font-family: monospace;
+        margin: 5px 0;
+      }
+
+      .copy-btn {
+        background: #a77c52;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 5px;
+        width: 100%;
+      }
+
+      .form-group {
+        margin: 15px 0;
+        text-align: left;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        color: #8c6b4f;
+        font-weight: 600;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-family: "Cormorant Garamond", serif;
+      }
+
+      .form-group textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 12px;
+        background: #a77c52;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .map-frame {
+        width: 100%;
+        height: 200px;
+        background: #f0f0f0;
+        border-radius: 10px;
+        margin: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+      }
+
+      .location-btn {
+        display: inline-block;
+        background: #a77c52;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="frame">
+      <!-- OPENING -->
+      <div id="opening" class="section active">
+        <div class="content">
+          <div class="title-small">UNDANGAN PERNIKAHAN</div>
+          <div class="nama">Jamil</div>
+          <div class="and">&</div>
+          <div class="nama">Revita</div>
+
+          <div class="divider"></div>
+
+          <div class="kepada">Kepada Yth:<br />Bapak/Ibu/Saudara/i</div>
+          <div class="nama-tamu" id="namaTamu">Nama Tamu</div>
+
+          <button class="btn" onclick="showPage('salam', 1)">💌 Buka Undangan</button>
+        </div>
+      </div>
+
+      <!-- SALAM -->
+      <div id="salam" class="section">
+        <div class="box">
+          <h2>Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+          <p>
+            Dengan memohon rahmat dan ridho Allah SWT,<br />
+            kami bermaksud mengundang Bapak/Ibu/Saudara/i<br />
+            untuk hadir dalam acara pernikahan kami.
+          </p>
+          <br />
+          <p>
+            Merupakan suatu kehormatan bagi kami apabila<br />
+            berkenan hadir untuk memberikan doa restu.
+          </p>
+          <br />
+          <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+          <br />
+          <button class="btn" onclick="showPage('quotes', 2)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- QUOTES -->
+      <div id="quotes" class="section">
+        <div class="box">
+          <div class="foto-wrapper">
+            <img src="foto-qoutes.png" />
+          </div>
+          <p>"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan hidup, supaya kamu merasa tenteram dan dijadikan-Nya kasih sayang di antara kamu."</p>
+          <p>QS. Ar-Rum : 21</p>
+          <br />
+          <button class="btn" onclick="showPage('cewek', 3)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- CEWEK -->
+      <div id="cewek" class="section">
+        <div class="mempelai-wrapper">
+          <div class="mempelai-item fade-up">
+            <div class="foto-mempelai">
+              <img src="cewek.png" />
+            </div>
+            <h2 class="nama-mempelai">Revita Septiani, S.Pd</h2>
+            <p class="ortu">Putri Pertama dari Bapak Maryasan & Ibu Komariah</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- COWOK -->
+      <div id="cowok" class="section">
+        <div class="mempelai-wrapper">
+          <div class="mempelai-item fade-up">
+            <div class="foto-mempelai">
+              <img src="cowok.png" />
+            </div>
+            <h2 class="nama-mempelai">Jamil Fahmi</h2>
+            <p class="ortu">Putra Terakhir dari Bapak H. Rasam (Alm) & Ibu Rohimah</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACARA -->
+      <div id="acara" class="section">
+        <div class="scroll-box">
+          <h2 style="font-family: &quot;Great Vibes&quot;, cursive; font-size: 42px; color: #8c6b4f">Acara</h2>
+
+          <div class="countdown">
+            <div class="countdown-item">
+              <span class="countdown-value" id="days">00</span>
+              <span class="countdown-label">Hari</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="hours">00</span>
+              <span class="countdown-label">Jam</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="minutes">00</span>
+              <span class="countdown-label">Menit</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="seconds">00</span>
+              <span class="countdown-label">Detik</span>
+            </div>
+          </div>
+
+          <div class="event-box">
+            <h3 class="event-title">Akad Nikah</h3>
+            <p><strong>Jumat, 12 Januari 2024</strong></p>
+            <p>⏰ Pukul 09.00 WIB</p>
+            <p>📍 Masjid Al-Ikhlas</p>
+            <p style="font-size: 13px; color: #999">Jl. Raya Bogor No. 123, Jakarta</p>
+          </div>
+
+          <div class="event-box">
+            <h3 class="event-title">Resepsi</h3>
+            <p><strong>Jumat, 12 Januari 2024</strong></p>
+            <p>⏰ Pukul 11.00 - 14.00 WIB</p>
+            <p>📍 Gedung Graha Serbaguna</p>
+            <p style="font-size: 13px; color: #999">Jl. Sudirman No. 45, Jakarta</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAPS -->
+      <div id="maps" class="section">
+        <div class="scroll-box">
+          <h2 style="font-family: &quot;Great Vibes&quot;, cursive; font-size: 42px; color: #8c6b4f">Lokasi</h2>
+
+          <div class="event-box">
+            <h3 class="event-title" style="font-size: 24px">Masjid Al-Ikhlas</h3>
+            <div class="map-frame">🗺️ Google Maps</div>
+            <p style="font-size: 14px; color: #666">Jl. Raya Bogor No. 123, Jakarta Timur</p>
+            <a href="https://maps.google.com" target="_blank" class="location-btn">📍 Buka Maps</a>
+          </div>
+
+          <div class="event-box">
+            <h3 class="event-title" style="font-size: 24px">Gedung Graha</h3>
+            <div class="map-frame">🗺️ Google Maps</div>
+            <p style="font-size: 14px; color: #666">Jl. Sudirman No. 45, Jakarta Selatan</p>
+            <a href="https://maps.google.com" target="_blank" class="location-btn">📍 Buka Maps</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- GALLERY -->
+      <div id="gallery" class="section">
+        <div class="scroll-box">
+          <h2 style="font-family: &quot;Great Vibes&quot;, cursive; font-size: 42px; color: #8c6b4f">Gallery</h2>
+
+          <div class="gallery-grid">
+            <div class="gallery-item"><img src="gallery1.png" /></div>
+            <div class="gallery-item"><img src="gallery2.png" /></div>
+            <div class="gallery-item"><img src="gallery3.png" /></div>
+            <div class="gallery-item"><img src="gallery4.png" /></div>
+            <div class="gallery-item"><img src="gallery5.png" /></div>
+            <div class="gallery-item"><img src="gallery6.png" /></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GIFT -->
+      <div id="gift" class="section">
+        <div class="scroll-box">
+          <h2 style="font-family: &quot;Great Vibes&quot;, cursive; font-size: 42px; color: #8c6b4f">Wedding Gift</h2>
+
+          <p style="margin: 15px 0; font-size: 14px; color: #666">Doa Restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless.</p>
+
+          <div class="gift-card">
+            <div class="gift-title">Bank BCA</div>
+            <div class="account-number">1234567890</div>
+            <div>a.n. Jamil Fahmi</div>
+            <button class="copy-btn" onclick="copyText('1234567890', this)">📋 Salin</button>
+          </div>
+
+          <div class="gift-card">
+            <div class="gift-title">Bank Mandiri</div>
+            <div class="account-number">0987654321</div>
+            <div>a.n. Revita Septiani</div>
+            <button class="copy-btn" onclick="copyText('0987654321', this)">📋 Salin</button>
+          </div>
+
+          <div class="gift-card">
+            <div class="gift-title">📦 Alamat Pengiriman</div>
+            <p style="font-size: 13px; margin-top: 8px">
+              Jl. Kebon Jeruk No. 78<br />
+              Jakarta Barat 11530
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RSVP -->
+      <div id="rsvp" class="section">
+        <div class="scroll-box">
+          <h2 style="font-family: &quot;Great Vibes&quot;, cursive; font-size: 42px; color: #8c6b4f">RSVP</h2>
+
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="rsvpName" placeholder="Masukkan nama Anda" />
+          </div>
+
+          <div class="form-group">
+            <label>Konfirmasi Kehadiran</label>
+            <select id="rsvpStatus">
+              <option value="">Pilih</option>
+              <option value="hadir">✅ Hadir</option>
+              <option value="tidak">❌ Tidak Hadir</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Jumlah Tamu</label>
+            <select id="rsvpGuests">
+              <option value="1">1 orang</option>
+              <option value="2">2 orang</option>
+              <option value="3">3 orang</option>
+              <option value="4">4+ orang</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Ucapan & Doa</label>
+            <textarea id="rsvpMessage" placeholder="Tulis ucapan..."></textarea>
+          </div>
+
+          <button class="submit-btn" onclick="submitRSVP()">📤 Kirim</button>
+        </div>
+      </div>
+
+      <!-- THANKS -->
+      <div id="thanks" class="section">
+        <div class="content">
+          <div style="font-size: 70px; margin: 20px 0">💝</div>
+          <h2 style="font-family: &quot;Great Vibes&quot;, cursive; font-size: 48px; color: #8c6b4f">Terima Kasih</h2>
+          <p style="margin: 20px 0; line-height: 1.8">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami<br />
+            apabila Bapak/Ibu/Saudara/i berkenan hadir<br />
+            untuk memberikan doa restu.
+          </p>
+          <div class="divider"></div>
+          <p style="margin: 15px 0">Kami yang berbahagia,</p>
+          <h3 class="nama" style="font-size: 36px">Jamil & Revita</h3>
+        </div>
+      </div>
+
+      <!-- NAVBAR -->
+      <div class="navbar">
+        <div class="indicator" id="indicator"></div>
+        <div class="nav-item active" onclick="showPage('opening', 0)"><span>🏠</span>Opening</div>
+        <div class="nav-item" onclick="showPage('salam', 1)"><span>💬</span>Salam</div>
+        <div class="nav-item" onclick="showPage('quotes', 2)"><span>❝</span>Quotes</div>
+        <div class="nav-item" onclick="showPage('cewek', 3)"><span>👰</span>Cewek</div>
+        <div class="nav-item" onclick="showPage('cowok', 4)"><span>🤵</span>Pria</div>
+        <div class="nav-item" onclick="showPage('acara', 5)"><span>📅</span>Acara</div>
+        <div class="nav-item" onclick="showPage('maps', 6)"><span>📍</span>Maps</div>
+        <div class="nav-item" onclick="showPage('gallery', 7)"><span>📷</span>Gallery</div>
+        <div class="nav-item" onclick="showPage('gift', 8)"><span>🎁</span>Gift</div>
+        <div class="nav-item" onclick="showPage('rsvp', 9)"><span>✉️</span>RSVP</div>
+        <div class="nav-item" onclick="showPage('thanks', 10)"><span>💝</span>Thanks</div>
+      </div>
+    </div>
+
+    <script>
+      const indicator = document.getElementById("indicator");
+      let current = 0;
+      const sections = ["opening", "salam", "quotes", "cewek", "cowok", "acara", "maps", "gallery", "gift", "rsvp", "thanks"];
+
+      function showPage(id, index) {
+        document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+
+        document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+        document.querySelectorAll(".nav-item")[index].classList.add("active");
+
+        indicator.style.left = index * (100 / sections.length) + "%";
+
+        // Auto scroll navbar
+        const navbar = document.querySelector(".navbar");
+        const navItem = document.querySelectorAll(".nav-item")[index];
+        navbar.scrollLeft = navItem.offsetLeft - navbar.offsetWidth / 2 + navItem.offsetWidth / 2;
+
+        current = index;
+      }
+
+      let startX = 0;
+      let startY = 0;
+      const frame = document.querySelector(".frame");
+
+      frame.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      });
+
+      frame.addEventListener("touchend", (e) => {
+        let endX = e.changedTouches[0].clientX;
+        let endY = e.changedTouches[0].clientY;
+        let diffX = startX - endX;
+        let diffY = Math.abs(startY - endY);
+
+        // Only horizontal swipe
+        if (Math.abs(diffX) > 50 && diffY < 100) {
+          if (diffX > 0 && current < sections.length - 1) {
+            showPage(sections[current + 1], current + 1);
+          }
+          if (diffX < 0 && current > 0) {
+            showPage(sections[current - 1], current - 1);
+          }
+        }
+      });
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const nama = urlParams.get("to");
+
+      if (nama) {
+        document.getElementById("namaTamu").innerText = nama.replace(/\+/g, " ");
+      }
+
+      // Countdown
+      function updateCountdown() {
+        const weddingDate = new Date("2024-01-12T09:00:00").getTime();
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = String(days).padStart(2, "0");
+        document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      }
+
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+      // Copy text
+      function copyText(text, btn) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = "✅ Tersalin!";
+          setTimeout(() => {
+            btn.textContent = "📋 Salin";
+          }, 2000);
+        });
+      }
+
+      // Submit RSVP
+      function submitRSVP() {
+        const name = document.getElementById("rsvpName").value;
+        const status = document.getElementById("rsvpStatus").value;
+
+        if (!name || !status) {
+          alert("Mohon isi nama dan konfirmasi kehadiran");
+          return;
+        }
+
+        alert(`Terima kasih ${name}! Konfirmasi diterima.`);
+        showPage("thanks", 10);
+      }
+    </script>
+  </body>
+</html>
